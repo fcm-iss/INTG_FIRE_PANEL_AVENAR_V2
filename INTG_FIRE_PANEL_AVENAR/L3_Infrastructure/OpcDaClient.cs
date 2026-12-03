@@ -152,13 +152,26 @@ namespace INTG_OPC
             ReleaseServerConnection();
         }
 
+        /// <summary>
+        /// Cierra la conexión con el servidor OPC y abre una nueva sobre la misma URL, para que el
+        /// servidor entregue su espacio de direcciones actualizado (p.ej. tras un RESET).
+        /// El grupo de suscripción se libera: hay que volver a llamar StartIntegrationMonitoring().
+        /// </summary>
+        public bool Reconnect(string opcServerUrl)
+        {
+            Console.WriteLine("[OPC_Client]\tReconectando al servidor OPC...");
+            Disconnect();
+            return Connect(opcServerUrl);
+        }
+
         private void ReleaseServerConnection()
         {
-            if (_opcDaServer == null || !_opcDaServer.IsConnected) return;
+            if (_opcDaServer == null) return;
 
             try
             {
-                _opcDaServer.Disconnect();
+                if (_opcDaServer.IsConnected)
+                    _opcDaServer.Disconnect();
                 Console.WriteLine("[OPC_Client]\tDesconectado correctamente.");
             }
             catch (Exception ex)

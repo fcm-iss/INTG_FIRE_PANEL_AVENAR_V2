@@ -45,6 +45,7 @@ namespace INTG_FIRE_PANEL_AVENAR.Infrastructure
 
         public IReadOnlyList<string> GetAvailableServers()                              => _opcDaClient.GetAvailableServers(ResolveOpcHost());
         public bool Connect(string url)                                                  => _opcDaClient.Connect(url);
+        public bool Reconnect(string url)                                                => _opcDaClient.Reconnect(url);
 
         private static string ResolveOpcHost() => ConfigurationManager.AppSettings["opc_host"] ?? "localhost";
         public bool StartMonitoring(Dictionary<string, string> nodeIdMap, int updateRateMs) => _opcDaClient.StartIntegrationMonitoring(nodeIdMap, updateRateMs);

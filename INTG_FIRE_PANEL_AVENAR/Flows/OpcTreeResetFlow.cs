@@ -15,7 +15,7 @@ using System.Web.Script.Serialization;
 namespace INTG_FIRE_PANEL_AVENAR.Flows
 {
     /// <summary>
-    /// INTEGRATION RESET durante el monitoreo: relee el árbol OPC, compara con el activo (OPCTree.json),
+    /// INTEGRATION RESET durante el monitoreo: reconecta al servidor OPC, reinicia el grupo OPC, relee el árbol OPC, compara con el activo (OPCTree.json),
     /// aplica las diferencias en SecurOS (DELETE / CREATE / UPDATE), promueve el árbol nuevo como activo,
     /// recarga la suscripción OPC y el mapa de comandos y, al terminar, responde el RESET a SecurOS.
     /// Debe ejecutarse en el hilo STA de la cola OPC.
@@ -79,14 +79,17 @@ namespace INTG_FIRE_PANEL_AVENAR.Flows
             }
         }
 
-        // Relee el árbol y, si cambió, aplica las diferencias en SecurOS y en el monitoreo.
+        // Reinicia el grupo OPC, relee el árbol y, si cambió, aplica las diferencias en SecurOS y en el monitoreo.
         // Devuelve true solo si todo quedó actualizado (sin cambios cuenta como actualizado).
         private bool SyncTreeWithSecurOs()
         {
             try
             {
-                Console.WriteLine("[RESET]\t\tRESET recibido — releyendo árbol OPC...");
-                
+                Console.WriteLine("[RESET]\t\tRESET recibido — reconectando al servidor OPC...");
+                if (!ReconnectOpcServer()) return false;
+                var groupRestarted = RestartOpcGroup();
+
+                Console.WriteLine("[RESET]\t\tReleyendo árbol OPC...");
                 var refreshedPath = ExportRefreshedTree();
                 if (!HasPanels(refreshedPath))
                 {
@@ -97,7 +100,8 @@ namespace INTG_FIRE_PANEL_AVENAR.Flows
 
                 var changes = new DetectOpcTreeChangesUseCase(_ddiPrefix).Execute(_exporterPath, refreshedPath);
                 WriteChangesReport(changes);
-                if (!changes.HasChanges) return true;
+                // Sin cambios, el grupo reiniciado al inicio ya es el definitivo.
+                if (!changes.HasChanges) return groupRestarted;
 
                 new ApplyOpcTreeChangesUseCase(_securOs, _integrationParentId).Execute(changes);
                 PromoteRefreshedTree(refreshedPath);
@@ -115,6 +119,30 @@ namespace INTG_FIRE_PANEL_AVENAR.Flows
         private void RespondToReset()
         {
             _securOs.SendResetResponse(OpcTreeReader.ExtractObjectDefinitionsFromTree(_exporterPath, _ddiPrefix));
+        }
+
+        // Primer paso del RESET: cierra y vuelve a abrir la conexión con el servidor OPC, porque
+        // sobre la conexión existente el servidor sigue entregando el árbol anterior.
+        private bool ReconnectOpcServer()
+        {
+            var serverUrl   = OpcTreeReader.ReadServerUrlFromTreeJson(_exporterPath);
+            var reconnected = _opc.Reconnect(serverUrl);
+            Console.WriteLine(reconnected
+                ? "[RESET]\t\tReconectado al servidor OPC."
+                : "[RESET]\t\tNo se pudo reconectar al servidor OPC — se cancela el RESET.");
+            return reconnected;
+        }
+
+        // Tras reconectar, vuelve a crear el grupo de suscripción con los ítems del árbol activo
+        // (OPCTree.json), antes de releer el árbol.
+        private bool RestartOpcGroup()
+        {
+            var nodeIdMap = OpcTreeReader.BuildNodeIdMapFromTreeJson(_exporterPath);
+            var restarted = _opc.RestartMonitoring(nodeIdMap, _updateRateMs);
+            Console.WriteLine(restarted
+                ? "[RESET]\t\tGrupo OPC reiniciado."
+                : "[RESET]\t\tNo se pudo reiniciar el grupo OPC.");
+            return restarted;
         }
 
         private string ExportRefreshedTree()
