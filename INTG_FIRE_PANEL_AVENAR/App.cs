@@ -650,7 +650,8 @@ namespace INTG_FIRE_PANEL_AVENAR
             var line = $"[{timestamp}] [ERROR] {message}";
 
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[APP]\t\t{line}");
+            // La consola ya antepone la hora (TimestampedConsoleWriter); error.log la necesita en la línea.
+            Console.WriteLine($"[APP]\t\t[ERROR] {message}");
             Console.ResetColor();
 
             try

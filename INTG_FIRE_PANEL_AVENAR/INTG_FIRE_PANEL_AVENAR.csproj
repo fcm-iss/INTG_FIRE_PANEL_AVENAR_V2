@@ -123,6 +123,7 @@
     <Compile Include="L3_Infrastructure\OpcDaClient.cs" />
     <Compile Include="L3_Infrastructure\OpcGroupIdTable.cs" />
     <Compile Include="L3_Infrastructure\SecurOsAdapter.cs" />
+    <Compile Include="L3_Infrastructure\TimestampedConsoleWriter.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

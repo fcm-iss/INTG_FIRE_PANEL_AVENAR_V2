@@ -7,6 +7,8 @@ namespace INTG_FIRE_PANEL_AVENAR
         [System.STAThread]
         static void Main(string[] args)
         {
+            Infrastructure.TimestampedConsoleWriter.Install();
+
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
             {
                 Console.WriteLine($"[FATAL]\t\tExcepción no controlada: {e.ExceptionObject}");

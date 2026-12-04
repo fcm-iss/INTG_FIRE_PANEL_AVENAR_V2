@@ -72,9 +72,9 @@ En **Integraciones y Automatizaciones**, clic derecho → **Create object** → 
 | Campo                  | Valor                                                                 |
 | ---------------------- | --------------------------------------------------------------------- |
 | **Name**               | `EXT-APP_INTG_AVENAR`                                                 |
-| **Aplicación**         | Ruta completa al `.exe` (ej: `C:\apps\INTG_FIRE_PANEL_AVENAR\INTG_FIRE_PANEL_AVENAR.exe`) |
+| **Aplicación**         | `C:\Program Files (x86)\ISS\INTG_FIREPANEL_AVENAR\INTG_FIRE_PANEL_AVENAR.exe` |
 | **Argumento**          | Dejar vacío _(el modo de arranque se controla manualmente por consola)_ |
-| **Directorio de trabajo** | Carpeta `bin\Release\` donde están el `.exe` y todas sus `.dll`    |
+| **Directorio de trabajo** | `C:\Program Files (x86)\ISS\INTG_FIREPANEL_AVENAR` (carpeta de instalación, con el `.exe` y todas sus `.dll`) |
 
 > En .NET Framework el ejecutable es directamente el `.exe` generado por la compilación. No se necesita intérprete externo (a diferencia de Node.js, Python, etc.).
 
@@ -257,7 +257,7 @@ El archivo `INTG_FIRE_PANEL_AVENAR\Config\App.config` contiene toda la configura
 | Clave          | Ejemplo     | Descripción                                                                                 |
 | -------------- | ----------- | ------------------------------------------------------------------------------------------- |
 | `securos_host` | `127.0.0.1` | IP del servidor SecurOS. Si está en la misma máquina, dejar `127.0.0.1`                     |
-| `securos_port` | `3000`      | En SecurOS: Por defecto es `3000`                                                           |
+| `securos_uinp_port` | `3000`      | En SecurOS: Por defecto es `3000`                                                           |
 | `idUinP`       | `1`         | En SecurOS: Es el **ID** del objeto UnIP (Puno de integración) creado para esta integración |
 
 > Ver [Paso 2 — Crear punto de integración en SecurOS](#paso-2--crear-punto-de-integración-en-securos) para el procedimiento completo.
@@ -268,7 +268,7 @@ El archivo `INTG_FIRE_PANEL_AVENAR\Config\App.config` contiene toda la configura
 | ----------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
 | `ddi_prefix`      | `INTG_AVENAR_` | Prefijo para nombrar los archivos exportados. Se recomienda incluir el nombre del panel o zona             |
 | `allowed_types`   | _(vacío)_      | Filtra los tipos OPC a exportar (ej: `NAC, DETECTOR`). Vacío exporta todos                                 |
-| `output_base_dir` | `../..`        | Directorio base para los archivos exportados, relativo al `.exe`. `../..` apunta a la raíz del repositorio |
+| `output_base_dir` | `C:\Program Files (x86)\ISS\INTG_FIREPANEL_AVENAR` | Carpeta de instalación; allí se genera `Config\` (`opc-model`, `securos-integration-files`). Vacío = carpeta del `.exe` |
 
 ### Rutas de SecurOS
 
@@ -293,7 +293,7 @@ No es necesario recompilar para cada puesto. El `.exe` es el mismo; solo cambia 
 
 ### Pasos
 
-1. Copiar la carpeta `bin\Release\` completa al PC destino.
+1. Copiar el contenido de la carpeta `bin\Release\` a `C:\Program Files (x86)\ISS\INTG_FIREPANEL_AVENAR` en el PC destino.
 
 2. En el PC destino, abrir `INTG_FIRE_PANEL_AVENAR.exe.config` con el Bloc de notas y ajustar los valores del puesto:
 
@@ -478,7 +478,7 @@ OpcDaClient → Panel Avenar
                                      │
                          protocolo   UnIP TCP/IP
                          securos_host = 127.0.0.1
-                         securos_port = 3000
+                         securos_uinp_port = 3000
                          idUinP       = 3
                                      │
                     ┌────────────────┴─────────────────┐
@@ -507,7 +507,7 @@ OpcDaClient → Panel Avenar
 | OPC DA (conexión) | `OPCTree.json → server`     | `opcda://localhost/Bosch.FPA5000OpcServer.1` |
 | OPC DA (polling)  | `monitoring_update_rate_ms` | `500`                                        |
 | UnIP (host)       | `securos_host`              | `127.0.0.1`                                  |
-| UnIP (puerto)     | `securos_port`              | `3000`                                       |
+| UnIP (puerto)     | `securos_uinp_port`              | `3000`                                       |
 | UnIP (ID módulo)  | `idUinP`                    | `3`                                          |
 | Tipos SecurOS     | `ddi_prefix`                | `AVEJ1_`                                     |
 | Filtro de tipos   | `allowed_types`             | _(vacío = todos)_                            |

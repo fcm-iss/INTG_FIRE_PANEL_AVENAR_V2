@@ -98,7 +98,7 @@ namespace INTG_FIRE_PANEL_AVENAR
             Console.WriteLine("[SecurOS]\t\tinicio de conexion...");
             ConfigureIidkDllSearchPath();
             var host = ConfigurationManager.AppSettings["securos_host"] ?? "127.0.0.1";
-            var port = ConfigurationManager.AppSettings["securos_port"] ?? "3000";
+            var port = ConfigurationManager.AppSettings["securos_uinp_port"] ?? "3000";
             var id = ConfigurationManager.AppSettings["idUinP"] ?? "1";
             Console.WriteLine($"[SecurOS]\t\tidUinP{id}");
             var iidkManager = new IidkManager();
