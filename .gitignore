@@ -369,3 +369,6 @@ INTG_FIRE_PANEL_AVENAR/Config/opc-model/
 
 # Claude Code agent worktrees
 .claude/worktrees/
+
+# Paquetes de despliegue (.zip) generados localmente
+dist/
