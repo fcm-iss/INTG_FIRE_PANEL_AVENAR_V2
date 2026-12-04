@@ -82,16 +82,18 @@ En **Integraciones y Automatizaciones**, clic derecho → **Create object** → 
 
 ```
 INTG_FIRE_PANEL_AVENAR.exe
-INTG_FIRE_PANEL_AVENAR.exe.config     ← configuración del puesto
+INTG_FIRE_PANEL_AVENAR.exe.config    ← configuración del puesto
+ISS.SecurOS.idk.dll
+OpcComRcw.dll
+OpcNetApi.dll
+OpcNetApi.Com.dll
+log4net.dll
+Newtonsoft.Json.dll
+log4cxx.properties
 Config\
-    opc_states.json
-    App.config
-Libs\OPC\
-    OpcComRcw.dll
-    OpcNetApi.dll
-    OpcNetApi.Com.dll
-    OpcRcw.Comn.dll
-(demás .dll de dependencias)
+    opc_states.json                  ← valores OPC → nombres de estado
+    dbi_fields.json                  ← campos del DBI
+    opc_group_ids.json               ← número fijo de cada tipo de grupo
 ```
 
 **Ubicación del objeto en el árbol ISS:**
@@ -346,15 +348,17 @@ No es necesario recompilar para cada puesto. El `.exe` es el mismo; solo cambia 
 ```
 INTG_FIRE_PANEL_AVENAR.exe
 INTG_FIRE_PANEL_AVENAR.exe.config    ← editar con valores del puesto
+ISS.SecurOS.idk.dll
+OpcComRcw.dll
+OpcNetApi.dll
+OpcNetApi.Com.dll
+log4net.dll
+Newtonsoft.Json.dll
+log4cxx.properties
 Config\
-    opc_states.json
-    App.config
-Libs\OPC\
-    OpcComRcw.dll
-    OpcNetApi.dll
-    OpcNetApi.Com.dll
-    OpcRcw.Comn.dll
-(demás DLLs de dependencias)
+    opc_states.json                  ← valores OPC → nombres de estado
+    dbi_fields.json                  ← campos del DBI
+    opc_group_ids.json               ← número fijo de cada tipo de grupo
 ```
 
 ---
