@@ -116,7 +116,15 @@ Servidores y Estaciones de Trabajo
 
 ### Paso 6 — Modos de arranque
 
-La aplicación tiene dos modos de ejecución seleccionables por argumento de línea de comandos.
+La aplicación tiene cinco modos de ejecución, que se eligen con un argumento de línea de comandos. Un argumento mal escrito no arranca nada: se muestra en rojo junto con la lista de modos.
+
+| Argumento                  | Modo                  | Uso                                                                      |
+| -------------------------- | --------------------- | ------------------------------------------------------------------------ |
+| _(sin argumentos)_         | Monitoreo             | Operación normal                                                         |
+| `--initial-setup`          | Configuración inicial | Primera puesta en marcha del puesto                                      |
+| `--create-securos-objects` | Crear objetos         | Crear en SecurOS los objetos de `OPCTree.json` sin releer el panel       |
+| `--test`                   | Prueba                | Enviar CREATE/UPDATE/DELETE_OBJECT a mano o aplicar `OPCTree.changes.json` |
+| `--version`                | Versión               | Mostrar la versión y las notas de la release                             |
 
 > Abrir **CMD como Administrador** y navegar a la carpeta del `.exe`:
 >
@@ -226,6 +234,29 @@ INTG_FIRE_PANEL_AVENAR.exe
 ```
 
 > Si `OPCTree.json` no existe o no contiene la URL del servidor, la aplicación muestra el error en rojo, lo registra en `error.log` y espera una tecla antes de cerrar. En ese caso ejecutar primero con `--initial-setup`.
+
+</blockquote>
+
+<blockquote>
+
+#### Versión `--version`
+
+Muestra la versión del ejecutable, la fecha de la release y sus notas de funcionalidades. No se conecta al servidor OPC ni a SecurOS, así que se puede ejecutar en cualquier momento, incluso con la integración corriendo.
+
+```cmd
+INTG_FIRE_PANEL_AVENAR.exe --version
+```
+
+```
+INTG_FIRE_PANEL_AVENAR versión 2.0.1 (2026-12-03)
+Integración Bosch Avenar (OPC DA) <-> ISS SecurOS (UInP/IIDK)
+
+Notas de la versión:
+  - Monitoreo: estados del panel Bosch Avenar hacia SecurOS y comandos de SecurOS hacia el panel (OPC DA <-> UInP/IIDK).
+  - ...
+```
+
+> Al publicar una versión nueva: actualizar la versión en `Properties\AssemblyInfo.cs` y la fecha y las notas en `Flows\VersionFlow.cs`.
 
 </blockquote>
 

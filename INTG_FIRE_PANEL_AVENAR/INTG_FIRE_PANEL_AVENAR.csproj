@@ -103,6 +103,7 @@
     <Compile Include="Flows\ApplyOpcTreeChangesFlow.cs" />
     <Compile Include="Flows\OpcTreeResetFlow.cs" />
     <Compile Include="Flows\SecurOsCommandTestFlow.cs" />
+    <Compile Include="Flows\VersionFlow.cs" />
     <Compile Include="L2_Application\ApplyOpcTreeChangesUseCase.cs" />
     <Compile Include="L2_Application\DetectOpcTreeChangesUseCase.cs" />
     <Compile Include="L2_Application\IntegrationStructureReader.cs" />

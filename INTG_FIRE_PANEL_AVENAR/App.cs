@@ -18,13 +18,14 @@ namespace INTG_FIRE_PANEL_AVENAR
 {
     internal class App
     {
-        private enum AppMode { InitialSetup, Monitor, CreateSecurOsObjects, Test }
+        private enum AppMode { InitialSetup, Monitor, CreateSecurOsObjects, Test, Version }
 
         private const string InitialSetupArg = "--initial-setup";
         private const string CreateSecurOsObjectsArg = "--create-securos-objects";
         private const string TestArg = "--test";
+        private const string VersionArg = "--version";
 
-        private static readonly string[] KnownArgs = { InitialSetupArg, CreateSecurOsObjectsArg, TestArg };
+        private static readonly string[] KnownArgs = { InitialSetupArg, CreateSecurOsObjectsArg, TestArg, VersionArg };
 
         // Carpetas de archivos generados dentro de Config\.
         private const string OpcModelDirName = "opc-model";
@@ -40,7 +41,14 @@ namespace INTG_FIRE_PANEL_AVENAR
             //mode = AppMode.InitialSetup;
             //mode = AppMode.CreateSecurOsObjects;
             //mode = AppMode.Test;
+            //mode = AppMode.Version;
 
+            // --version no necesita OPC ni SecurOS.
+            if (mode == AppMode.Version)
+            {
+                new VersionFlow().Run();
+                return;
+            }
 
             using (var opcManager = new OpcAdapter())
             {
@@ -72,6 +80,7 @@ namespace INTG_FIRE_PANEL_AVENAR
             Console.WriteLine($"         {InitialSetupArg,-26} Configuración inicial: descubre el OPC, genera y despliega los archivos de integración.");
             Console.WriteLine($"         {CreateSecurOsObjectsArg,-26} Crea en SecurOS los objetos definidos en Config\\{OpcModelDirName}\\OPCTree.json.");
             Console.WriteLine($"         {TestArg,-26} Prueba: envía a SecurOS CREATE/UPDATE/DELETE_OBJECT con parámetros ingresados por consola, o aplica OPCTree.changes.json.");
+            Console.WriteLine($"         {VersionArg,-26} Muestra la versión y las notas de la release.");
             Console.WriteLine($"         {"(sin argumentos)",-26} Monitoreo: sincroniza estados y comandos entre el panel y SecurOS.");
         }
 
@@ -85,6 +94,9 @@ namespace INTG_FIRE_PANEL_AVENAR
 
             if (Array.Exists(args, a => a == TestArg))
                 return AppMode.Test;
+
+            if (Array.Exists(args, a => a == VersionArg))
+                return AppMode.Version;
 
             return AppMode.Monitor;
         }
